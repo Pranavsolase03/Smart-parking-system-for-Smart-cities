@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="hero">
+  <h1>Smart Parking System</h1>
+  <p class="lead">Find and reserve parking instantly with real-time updates.</p>
+  <a href="{{ url_for('book_slot') }}" class="btn btn-primary btn-lg mt-3">Book a Slot</a>
+</div>
+
+<div class="row text-center my-5">
+  <div class="col-md-4 mb-4">
+    <div class="card p-4 shadow-sm stats-card text-center">
+      <h5>Total Slots</h5>
+      <p class="stats-value count-total">{{ stats.total_slots }}</p>
+    </div>
+  </div>
+  <div class="col-md-4 mb-4">
+    <div class="card p-4 shadow-sm stats-card text-center">
+      <h5>Available Slots</h5>
+      <p class="stats-value count-available">{{ stats.available }}</p>
+    </div>
+  </div>
+  <div class="col-md-4 mb-4">
+    <div class="card p-4 shadow-sm stats-card text-center">
+      <h5>Occupied Slots</h5>
+      <p class="stats-value count-occupied">{{ stats.occupied }}</p>
+    </div>
+  </div>
+</div>
+
+<div class="row gx-4 gy-4">
+  <div class="col-md-6">
+    <div class="feature-card p-4 text-center">
+      <h5>Real-Time Parking</h5>
+      <p>Live availability updates across all slots.</p>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="feature-card p-4 text-center">
+      <h5>Smart Booking</h5>
+      <p>Reserve your parking space in advance with instant confirmation.</p>
+    </div>
+  </div>
+</div>
+
+<div class="row gx-4 gy-4 mt-4">
+  <div class="col-12">
+    <div class="card p-4 shadow-sm">
+      <h4 class="mb-3">Live Parking Grid</h4>
+      <div class="parking-grid">
+        {% for slot in slots %}
+        <div class="parking-card status-{{ slot.status | lower }}" data-slot-status="{{ slot.status }}" data-slot-number="{{ slot.slot_number }}">
+          <h5>Slot {{ slot.slot_number }}</h5>
+          <span class="status-badge">{{ slot.status }}</span>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row gx-4 gy-4 mt-4">
+  <div class="col-md-4">
+    <div class="card p-4 shadow-sm">
+      <h5>Smart Notes</h5>
+      <p>Auto-updating parking status and smooth visual feedback.</p>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card p-4 shadow-sm">
+      <h5>Fast Booking</h5>
+      <p>Reserve your space quickly with instant confirmation.</p>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card p-4 shadow-sm">
+      <h5>Online Parking Status</h5>
+      <p>Check parking availability online and choose the best slot instantly.</p>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Book Parking</h2>
+<div class="card p-4 shadow-sm">
+  <form id="bookingForm" method="post">
+    <div class="mb-3">
+      <label class="form-label">Vehicle Number</label>
+      <input type="text" name="vehicle_number" class="form-control" value="MH07AB1234" required>
+    </div>
+    <div class="row g-3">
+      <div class="col-md-3">
+        <label class="form-label">Select Date</label>
+        <input type="date" name="date" class="form-control" required>
+      </div>
+      <div class="col-md-3">
+        <label class="form-label">Select Time</label>
+        <input type="time" name="time" class="form-control" required>
+      </div>
+      <div class="col-md-3">
+        <label class="form-label">Duration (Hours)</label>
+        <input type="number" name="duration" class="form-control" min="1" max="24" value="1" required onchange="calculateCost()">
+      </div>
+      <div class="col-md-3">
+        <label class="form-label">Select Slot</label>
+        <select name="slot" class="form-select" required>
+          {% for slot in slots %}
+            <option value="{{ slot.id }}">{{ slot.slot_number }}</option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+    
+    <div class="alert alert-info mt-4 cost-info" role="alert">
+      <h5>Pricing Information</h5>
+      <p class="mb-1"><strong>Base Rate:</strong> ₹20 for 1st hour</p>
+      <p class="mb-1"><strong>Additional Hours:</strong> ₹10 per hour</p>
+      <p class="mb-0"><strong>Estimated Cost:</strong> <span id="estimatedCost" class="estimated-cost">₹20</span></p>
+    </div>
+    
+    <button type="submit" class="btn btn-primary mt-4">Book Slot</button>
+  </form>
+</div>
+
+<script>
+function calculateCost() {
+  const duration = parseInt(document.querySelector('input[name="duration"]').value) || 1;
+  const estimatedCost = 20 + Math.max(0, duration - 1) * 10;
+  const costEl = document.getElementById('estimatedCost');
+  costEl.textContent = '₹' + estimatedCost;
+  costEl.classList.remove('animate');
+  void costEl.offsetWidth;
+  costEl.classList.add('animate');
+}
+
+window.addEventListener('DOMContentLoaded', function() {
+  calculateCost();
+});
+</script>
+{% endblock %}

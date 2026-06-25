@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Parking Slots</h2>
+<div class="mb-4">
+  <a href="{{ url_for('slots', filter='All') }}" class="btn btn-outline-primary btn-sm">All</a>
+  <a href="{{ url_for('slots', filter='Available') }}" class="btn btn-outline-success btn-sm">Available</a>
+  <a href="{{ url_for('slots', filter='Occupied') }}" class="btn btn-outline-danger btn-sm">Occupied</a>
+  <a href="{{ url_for('slots', filter='Reserved') }}" class="btn btn-outline-warning btn-sm">Reserved</a>
+</div>
+<div class="parking-grid">
+  {% for slot in slots %}
+  <div class="parking-card" data-slot-status="{{ slot.status }}" data-slot-number="{{ slot.slot_number }}">
+    <h5>{{ slot.slot_number }}</h5>
+    <p class="parking-icon">{{ '🟢' if slot.status == 'Available' else '🟡' if slot.status == 'Reserved' else '🔴' }}</p>
+    <small class="text-muted">{{ slot.status }}</small>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

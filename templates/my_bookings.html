@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>My Bookings</h2>
+<div class="card shadow-sm p-4">
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>Vehicle</th>
+        <th>Slot</th>
+        <th>Date</th>
+        <th>Time</th>
+        <th>Duration</th>
+        <th>Cost</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for booking in bookings %}
+      <tr>
+        <td>{{ booking.vehicle_number }}</td>
+        <td>{{ booking.slot.slot_number }}</td>
+        <td>{{ booking.booking_date.strftime('%d %b %Y') }}</td>
+        <td>{{ booking.booking_time_slot }}</td>
+        <td>{{ booking.estimated_duration_hours }}h</td>
+        <td><strong class="text-success">₹{{ booking.estimated_cost }}</strong></td>
+        <td>{{ booking.status }}</td>
+        <td>
+          <a href="{{ url_for('view_booking', booking_id=booking.id) }}" class="btn btn-sm btn-outline-primary">View</a>
+          {% if booking.status == 'Active' %}
+          <form method="post" action="{{ url_for('cancel_booking', booking_id=booking.id) }}" class="d-inline">
+            <button type="submit" class="btn btn-sm btn-outline-danger">Cancel</button>
+          </form>
+          {% else %}
+          <button class="btn btn-sm btn-outline-secondary" disabled>Cancelled</button>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

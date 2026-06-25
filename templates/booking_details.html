@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h3 class="card-title mb-4">Booking Details</h3>
+        
+        <div class="booking-detail-section">
+          <h5 class="text-muted mb-3">Personal Information</h5>
+          <div class="mb-3">
+            <label class="form-label">Name</label>
+            <p class="form-control-static">{{ booking.user.name }}</p>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Email</label>
+            <p class="form-control-static">{{ booking.user.email }}</p>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Mobile</label>
+            <p class="form-control-static">{{ booking.user.mobile }}</p>
+          </div>
+        </div>
+
+        <hr>
+
+        <div class="booking-detail-section">
+          <h5 class="text-muted mb-3">Booking Information</h5>
+          <div class="mb-3">
+            <label class="form-label">Vehicle Number</label>
+            <p class="form-control-static">{{ booking.vehicle_number }}</p>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Parking Slot</label>
+            <p class="form-control-static">{{ booking.slot.slot_number }}</p>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Booking Date</label>
+            <p class="form-control-static">{{ booking.booking_date.strftime('%d %B %Y') }}</p>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Time Slot</label>
+            <p class="form-control-static">{{ booking.booking_time_slot }}</p>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Duration</label>
+            <p class="form-control-static">{{ booking.estimated_duration_hours }} hour(s)</p>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Estimated Parking Cost</label>
+            <p class="form-control-static"><strong class="text-success">₹{{ booking.estimated_cost }}</strong></p>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Booking Status</label>
+            <p class="form-control-static">
+              <span class="badge {% if booking.status == 'Active' %}bg-success{% elif booking.status == 'Canceled' %}bg-danger{% else %}bg-warning{% endif %}">
+                {{ booking.status }}
+              </span>
+            </p>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Booked On</label>
+            <p class="form-control-static">{{ booking.booking_time.strftime('%d %B %Y at %H:%M:%S') }}</p>
+          </div>
+        </div>
+
+        <hr>
+
+        <div class="d-flex gap-2">
+          <a href="{{ url_for('my_bookings') }}" class="btn btn-primary">Back to Bookings</a>
+          {% if booking.status == 'Active' %}
+          <form method="post" action="{{ url_for('cancel_booking', booking_id=booking.id) }}" class="d-inline">
+            <button type="submit" class="btn btn-danger">Cancel Booking</button>
+          </form>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+.form-control-static {
+  padding: 0.75rem 0;
+  margin-bottom: 0;
+  color: var(--text);
+  font-size: 1rem;
+}
+
+.booking-detail-section {
+  margin-bottom: 1.5rem;
+}
+
+.booking-detail-section h5 {
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+</style>
+{% endblock %}

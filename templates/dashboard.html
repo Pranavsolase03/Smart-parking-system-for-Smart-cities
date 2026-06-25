@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Dashboard</h2>
+<div class="row g-4 my-3">
+  <div class="col-md-3">
+    <div class="card p-4 shadow-sm stats-card text-center">
+      <h6>Total Slots</h6>
+      <p class="stats-value count-total">{{ cards.total_slots }}</p>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card p-4 shadow-sm stats-card text-center">
+      <h6>Available Slots</h6>
+      <p class="stats-value count-available">{{ cards.available }}</p>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card p-4 shadow-sm stats-card text-center">
+      <h6>Occupied Slots</h6>
+      <p class="stats-value count-occupied">{{ cards.occupied }}</p>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card p-4 shadow-sm stats-card text-center">
+      <h6>Vehicles Inside</h6>
+      <p class="stats-value">{{ cards.vehicles_inside }}</p>
+    </div>
+  </div>
+</div>
+<div class="row g-4">
+  <div class="col-md-6">
+    <div class="card shadow-sm p-4 chart-card">
+      <h5>Occupied vs Available</h5>
+      <canvas id="utilizationChart" data-available="{{ cards.available }}" data-occupied="{{ cards.occupied }}"></canvas>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="card shadow-sm p-4 chart-card">
+      <h5>Daily Vehicle Entries</h5>
+      <canvas id="entriesChart" data-labels='{{ cards.entry_labels|tojson }}' data-values='{{ cards.entry_values|tojson }}'></canvas>
+    </div>
+  </div>
+</div>
+<div class="row g-4 mt-4">
+  <div class="col-12">
+    <div class="card shadow-sm p-4 chart-card">
+      <h5>Revenue & Occupancy Trend</h5>
+      <canvas id="revenueChart" data-labels='{{ cards.revenue_labels|tojson }}' data-values='{{ cards.revenue_values|tojson }}'></canvas>
+    </div>
+  </div>
+</div>
+{% endblock %}
